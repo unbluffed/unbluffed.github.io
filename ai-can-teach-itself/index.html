@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Loops: AI Learns From AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;800&display=swap">
+<style>
+  /* Layout: two side-by-side lab panels (stack on phones); one dark, single-theme look, the same as the video's recording. */
+  :root {
+    --bg: #0f1115; --panel: #171a21; --well: #0c0e12; --ink: #e9ecf1; --dim: #a9b1bf;
+    --accent: #ff5a1f; --ok: #3ccf91; --bad: #ff4d4d; --rule: #2a2f3a;
+    --sans: Inter, system-ui, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink); font: 17px/1.5 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 28px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+  header { display: grid; gap: 8px; }
+  h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; text-wrap: balance; }
+  header p { margin: 0; color: var(--dim); max-width: 70ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+  section { background: var(--panel); border-radius: 14px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  h2 { margin: 0; font-size: 20px; text-wrap: balance; }
+  .bad { color: var(--bad); } .good { color: var(--ok); }
+  .how { color: var(--dim); font-size: 15px; margin: 0; }
+  button { background: var(--accent); color: #111; border: 0; border-radius: 8px; padding: 9px 16px; font: 700 16px var(--sans); cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  label { color: var(--dim); font-size: 15px; display: inline-flex; gap: 8px; align-items: center; }
+  .big { font: 800 clamp(48px, 7vw, 64px)/1 var(--mono); font-variant-numeric: tabular-nums; margin-top: 6px; }
+  .sub { color: var(--dim); font-size: 15px; }
+  .sample { font: 500 15px/1.5 var(--mono); background: var(--well); border-radius: 8px; padding: 12px 14px; min-height: 84px; overflow-wrap: anywhere; }
+  .bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; border-bottom: 1px solid var(--rule); }
+  .bars div { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; transition: height .25s; }
+  .yesbars div { background: var(--ok); }
+  footer { color: var(--dim); font-size: 13px; display: grid; gap: 4px; }
+  footer a { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .bars div { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI learns from AI: two loops, one difference</h1>
+    <p>Both loops run here in your browser. The random seed is fixed, so you get the same numbers as the video: 797 words down to 149 without a referee, 93 lost games down to 0 with one.</p>
+    <div class="row"><button id="all" type="button">Play the whole demo</button></div>
+  </header>
+  <main>
+    <section>
+      <h2><span class="bad">No referee:</span> a text model reads only its own writing</h2>
+      <p class="how">Round 0 learns word pairs from a real text (2,826 words). Every next round learns only from what the previous round wrote.</p>
+      <div class="row">
+        <button id="t-run" type="button">Run 20 rounds</button>
+        <label for="t-keep"><input type="checkbox" id="t-keep"> keep the real text in its training, every round</label>
+      </div>
+      <div class="big" id="t-big">797</div>
+      <div class="sub" id="t-sub">different words, round 0 (the real text)</div>
+      <div class="bars" id="t-bars"></div>
+      <div class="sample" id="t-sample">Press a button to start.</div>
+    </section>
+    <section>
+      <h2><span class="good">With a referee:</span> a tic-tac-toe player plays only itself</h2>
+      <p class="how">No human games. After each game the rules say who won. Every 1,000 games it plays 100 games against a player that never makes a mistake.</p>
+      <div class="row"><button id="g-run" type="button">Play 10,000 games</button></div>
+      <div class="big" id="g-big">&ndash;</div>
+      <div class="sub">games lost out of 100, against a perfect player</div>
+      <div class="bars yesbars" id="g-bars"></div>
+      <div class="sample" id="g-sample">Press a button to start.</div>
+    </section>
+  </main>
+  <footer>
+    <span>These are toys: tiny models and one fixed seed. They show the mechanism, not how any lab trains a real model.</span>
+    <span>Code: <a href="loops.js">loops.js</a> (both loops) and <a href="corpus.js">corpus.js</a> (the text). Sources and picture credits: <a href="credits.html">credits</a>.</span>
+    <span>Text: Shumailov et al., "AI models collapse when trained on recursively generated data", Nature (2024), section "Main", <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; formulas and citation numbers removed. From the Unbluffed video “AI Can Teach Itself. But Someone Has to Keep Score.”</span>
+  </footer>
+</div>
+<script src="corpus.js"></script>
+<script src="loops.js"></script>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const $ = id => document.getElementById(id);
+  let busy = false;
+  async function runText() {
+    const keep = $('t-keep').checked;
+    const res = textLoop(CORPUS, { generations: 20, keepReal: keep });
+    const bars = $('t-bars'); bars.innerHTML = '';
+    for (const r of res.rows) {
+      $('t-big').textContent = r.distinctWords;
+      $('t-sub').textContent = r.gen === 0 ? 'different words, round 0 (the real text)' : `different words in what it wrote, round ${r.gen}`;
+      $('t-sample').textContent = r.sample;
+      const d = document.createElement('div'); d.style.height = (r.distinctWords / res.realWords * 100) + '%'; bars.appendChild(d);
+      await sleep(r.gen === 0 ? 1400 : 900);
+    }
+  }
+  async function runGame() {
+    const res = selfPlayLoop({ games: 10000, every: 1000 });
+    const bars = $('g-bars'); bars.innerHTML = '';
+    for (const r of res.rows) {
+      $('g-big').textContent = r.losses;
+      $('g-sample').textContent = `after ${r.games.toLocaleString('en-US')} games against itself: ${r.losses} lost, ${r.draws} drawn, ${r.wins} won`;
+      const d = document.createElement('div'); d.style.height = Math.max(r.losses, 1) + '%'; bars.appendChild(d);
+      await sleep(900);
+    }
+  }
+  const guard = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
+  $('t-run').onclick = guard(runText);
+  $('g-run').onclick = guard(runGame);
+  $('all').onclick = guard(async () => {
+    $('t-keep').checked = false;
+    await Promise.all([runText(), runGame()]);
+    await sleep(2500);
+    $('t-keep').checked = true;
+    await sleep(1500);
+    await runText();
+  });
+</script>
+
+</body>
+</html>
