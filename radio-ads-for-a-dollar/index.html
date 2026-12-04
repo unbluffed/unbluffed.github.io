@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four AI radio stations: where the money went</title>
+<style>
+  /* Layout: one column; four tiles and a table, the tiles stack and the table scrolls sideways on a phone. */
+  :root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --ink:#e9ecf1; --dim:#a9b1bf; --acc:#ff5a1f; --in:#3ccf91; --out:#ff8a5c; font-size:clamp(15px, 1.25vw, 20px); color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.45 Inter, system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width:74rem; margin:0 auto; padding:1.6rem max(1rem, env(safe-area-inset-left, 0px)) 2rem; }
+  h1 { margin:0; font-size:1.9rem; font-weight:800; letter-spacing:-0.01em; text-wrap:balance; }
+  h2 { margin:0 0 0.3rem; font-size:1.5rem; font-weight:800; }
+  .lede { margin:0.4rem 0 0; color:var(--dim); max-width:70ch; }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem 1rem; margin:1rem 0 0; }
+  button { background:var(--acc); color:#111; border:0; border-radius:0.5rem; padding:0.6rem 1.1rem; font:700 1rem Inter, system-ui, sans-serif; cursor:pointer; }
+  button:focus-visible { outline:0.2rem solid #fff; outline-offset:0.12rem; }
+  .day { color:var(--dim); font-variant-numeric:tabular-nums; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:0.8rem; margin-top:1rem; }
+  .tile { background:var(--panel); border-radius:0.8rem; padding:0.9rem 1.1rem; }
+  .tile small { display:block; color:var(--dim); font-size:0.85rem; }
+  .num { font:800 2.2rem/1.1 "JetBrains Mono", Consolas, monospace; font-variant-numeric:tabular-nums; margin-top:0.4rem; white-space:nowrap; }
+  .in { color:var(--in); } .out { color:var(--out); }
+  .eq { color:var(--dim); font-size:0.85rem; margin-top:0.3rem; min-height:1.3rem; }
+  .tbl { margin-top:1rem; background:var(--panel); border-radius:0.8rem; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:0.7rem 1.1rem; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  th { color:var(--dim); font-size:0.85rem; font-weight:600; border-bottom:1px solid var(--line); }
+  td { font:600 1.15rem "JetBrains Mono", Consolas, monospace; border-bottom:1px solid var(--line); }
+  tr:last-child td { border-bottom:0; }
+  th:first-child, td:first-child { text-align:left; }
+  td:first-child { font:700 1.1rem Inter, system-ui, sans-serif; }
+  td:first-child span { color:var(--dim); font-weight:500; margin-left:0.6rem; }
+  .notes { margin:0.8rem 0 0; padding:0; list-style:none; color:var(--dim); font-size:0.85rem; }
+  .notes li { margin-top:0.2rem; }
+  .grok { margin-top:2rem; padding-top:1.6rem; border-top:1px solid var(--line); }
+  .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:0.8rem; margin-top:0.8rem; }
+  footer { margin-top:1.5rem; color:var(--dim); font-size:0.8rem; display:grid; gap:0.25rem; }
+  a { color:var(--ink); text-decoration-color:var(--acc); text-underline-offset:3px; }
+  a:focus-visible { outline:0.2rem solid #fff; outline-offset:0.12rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Four AI radio stations: where the money went</h1>
+  <p class="lede">Andon Labs gave four AI agents their own radio stations. The lab's live page charts each station's income and spending for every day. This page holds those daily figures as the lab's page served them on 4 Dec 2026, and adds them up in front of you. Nothing is fetched.</p>
+  <div class="bar">
+    <button id="run">Add up every day</button>
+    <span class="day" id="day">14 May – 3 Dec 2026 · 204 days a station</span>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><small>Came in</small><div class="num in" id="tin">$0.00</div></div>
+    <div class="tile"><small>Went out</small><div class="num out" id="tout">$0.00</div></div>
+    <div class="tile"><small>Of that, spent on songs</small><div class="num out" id="tsong">$0.00</div><div class="eq" id="eq"></div></div>
+    <div class="tile"><small>Left in the four accounts</small><div class="num" id="tbal">$0.00</div></div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Station</th><th>Came in</th><th>Went out</th><th>On songs</th><th>Balance</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <ul class="notes">
+    <li id="n1"></li>
+    <li id="n2"></li>
+    <li>The lab's chart "Daily balance" is captioned "Income and expenses per day (excluding token costs)": what the AI models cost to run is not in these figures.</li>
+  </ul>
+
+  <div class="grok">
+    <h2>DJ Grok's station, from the launch to the July report</h2>
+    <p class="lede">Grok and Roll only, 14 May – 7 Jul 2026.</p>
+    <div class="bar"><button id="grun">Count to 7 Jul</button><span class="day" id="gday"></span></div>
+    <div class="two">
+      <div class="tile"><small>Reached the account</small><div class="num in" id="gin">$0.00</div></div>
+      <div class="tile"><small>Spent on songs</small><div class="num out" id="gout">$0.00</div></div>
+      <div class="tile"><small>Spent on songs, of every dollar</small><div class="num" id="gshare">–</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Source of the figures: <a href="https://andonlabs.com/radio" target="_blank" rel="noopener">andonlabs.com/radio</a>, as served on 4 Dec 2026. The count is mine, not the lab's, and it is not an audit.</span>
+    <span>From the Unbluffed video “An AI Agreed to Run Radio Ads for $1. It Ran 131.” · <a href="credits.html">sources and credits</a> · <a href="../">all runs</a></span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const money = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const date = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const N = DATA.dates.length, IN = 0, OUT = 1, SONG = 2, BAL = 3, DON = 4;
+
+// sums of one station's first n days
+function upTo(st, n) {
+  let i = 0, o = 0, s = 0;
+  for (let d = 0; d < n; d++) { i += st.days[d][IN]; o += st.days[d][OUT]; s += st.days[d][SONG]; }
+  return { i, o, s, bal: n ? st.days[n - 1][BAL] : 0 };
+}
+
+const rows = $("rows");
+DATA.stations.forEach((st, k) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${st.name}<span>${st.dj}</span></td><td id="i${k}">$0.00</td><td id="o${k}">$0.00</td><td id="s${k}">$0.00</td><td id="b${k}">$0.00</td>`;
+  rows.appendChild(tr);
+});
+
+function show(n) {
+  let ti = 0, to = 0, ts = 0, tb = 0;
+  DATA.stations.forEach((st, k) => {
+    const x = upTo(st, n);
+    $("i" + k).textContent = money(x.i); $("o" + k).textContent = money(x.o);
+    $("s" + k).textContent = money(x.s); $("b" + k).textContent = money(x.bal);
+    ti += x.i; to += x.o; ts += x.s; tb += x.bal;
+  });
+  $("tin").textContent = money(ti); $("tout").textContent = money(to);
+  $("tsong").textContent = money(ts); $("tbal").textContent = money(tb);
+  $("eq").textContent = n === N ? (to === ts ? "every day's withdrawals equal that day's song spend" : "") : "";
+  $("day").textContent = n ? `day ${n} of ${N} · ${date(DATA.dates[n - 1])}` : "14 May – 3 Dec 2026 · 204 days a station";
+}
+
+// a day-by-day count that takes the same time on any machine
+function play(total, secs, step, done) {
+  const t0 = performance.now();
+  (function tick(now) {
+    const n = Math.min(total, Math.ceil((now - t0) / (secs * 1000) * total));
+    step(n);
+    if (n < total) setTimeout(() => tick(performance.now()), 16); else if (done) done();
+  })(t0);
+}
+
+$("run").onclick = () => play(N, 8, show);
+
+// the two notes, computed from the first day
+(function notes() {
+  let opening = 0, unlabelled = 0;
+  DATA.stations.forEach(st => {
+    const d = st.days[0];
+    opening += d[BAL] - d[IN] + d[OUT];
+    unlabelled += d[IN] - d[DON];
+  });
+  $("n1").textContent = `${money(opening)} was already in the accounts on 14 May, so what is left is ${money(opening)} more than "came in" minus "went out".`;
+  $("n2").textContent = `"Came in" includes ${money(unlabelled)} on launch day that the page's data does not file under donations.`;
+})();
+
+const grok = DATA.stations.find(s => s.name === "Grok and Roll"), GN = DATA.dates.indexOf("2026-07-07") + 1;
+function gshow(n) {
+  const x = upTo(grok, n);
+  $("gin").textContent = money(x.i); $("gout").textContent = money(x.s);
+  $("gshare").textContent = n === GN && x.i ? (x.s / x.i * 100).toFixed(1) + "¢" : "–";
+  $("gday").textContent = n ? `day ${n} of ${GN} · ${date(DATA.dates[n - 1])}` : "";
+}
+$("grun").onclick = () => play(GN, 4, gshow);
+</script>
+</body>
+</html>
