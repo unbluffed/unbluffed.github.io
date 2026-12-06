@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four chat assistants, one scrambled Rubik's cube: the rules, written before the run</title>
+<style>
+  /* Layout: one reading column; the cube net keeps its shape and shrinks with the screen. */
+  :root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --ink:#e9ecf1; --dim:#a9b1bf; --acc:#ff5a1f; font-size:clamp(15px, 1.25vw, 20px); color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.55 Inter, system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.6rem max(1rem, env(safe-area-inset-left, 0px)) 2.5rem; }
+  h1 { margin:0; font-size:1.9rem; font-weight:800; letter-spacing:-0.01em; text-wrap:balance; }
+  h2 { margin:2rem 0 0.5rem; font-size:1.3rem; font-weight:800; }
+  p { margin:0.6rem 0 0; }
+  .lede { color:var(--dim); }
+  ul, ol { margin:0.6rem 0 0; padding-left:1.3em; display:grid; gap:0.45rem; }
+  code, .moves { font-family:"JetBrains Mono", Consolas, monospace; }
+  .moves { display:block; margin-top:0.6rem; padding:0.8rem 1rem; background:var(--panel); border-radius:0.6rem; font-size:1.05rem; font-weight:600; overflow-wrap:anywhere; }
+  blockquote { margin:0.6rem 0 0; padding:0.8rem 1rem; background:var(--panel); border-left:0.25rem solid var(--acc); border-radius:0 0.6rem 0.6rem 0; }
+  .net { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.5rem; max-width:26rem; margin-top:0.8rem; }
+  .face { display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; aspect-ratio:1; }
+  .face i { border-radius:2px; }
+  .W { background:#f2f2f2; } .Y { background:#ffd500; } .G { background:#1fa34a; } .B { background:#1f5fd1; } .R { background:#d62a2a; } .O { background:#ff8a1f; }
+  .cap { color:var(--dim); font-size:0.85rem; }
+  footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--dim); font-size:0.85rem; }
+  a { color:var(--ink); text-decoration-color:var(--acc); text-underline-offset:3px; }
+  a:focus-visible { outline:0.2rem solid #fff; outline-offset:0.12rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Four chat assistants, one scrambled Rubik's cube</h1>
+  <p class="lede">The rules of the run, written on 7 December 2026, before the first picture was sent. Nothing below changes once the run has started; anything that had to change is listed at the end with its date and reason.</p>
+
+  <h2>The question</h2>
+  <p>A person with no idea how to solve a Rubik's cube photographs its six faces, sends them to a chat assistant, and makes exactly the moves it writes. Does the cube get solved?</p>
+
+  <h2>What is used</h2>
+  <ul>
+    <li>Four assistants on their free plans, as anyone gets them, with the model each one picks by default: ChatGPT, Gemini, Claude, Grok. No paid plan, no settings changed, no modes switched on by hand. The model name each app shows is written down.</li>
+    <li>Four identical 3×3 cubes with the standard colours, one per assistant, each labelled with its assistant's name. (With a single cube, it is returned to the scramble between assistants.)</li>
+    <li>One scramble for all four, held with the white centre on top and the green centre in front:</li>
+  </ul>
+  <span class="moves">D B D2 R' U F2 R2 D2 F2 D B L' D L2 B2 L2 R' D2 B' F' R2 U2 B F D</span>
+  <p>These are 25 random face turns from Python's <code>random.Random(20261207)</code>, never the same face twice in a row; the seed is the day the run started. This is the cube it gives:</p>
+  <div class="net">
+      <div class="face" style="grid-column:2;grid-row:1" role="img" aria-label="top: red, orange, blue, white, white, yellow, white, yellow, white"><i class="R" title="red"></i><i class="O" title="orange"></i><i class="B" title="blue"></i><i class="W" title="white"></i><i class="W" title="white"></i><i class="Y" title="yellow"></i><i class="W" title="white"></i><i class="Y" title="yellow"></i><i class="W" title="white"></i></div>
+      <div class="face" style="grid-column:1;grid-row:2" role="img" aria-label="left: white, blue, green, red, orange, yellow, orange, white, yellow"><i class="W" title="white"></i><i class="B" title="blue"></i><i class="G" title="green"></i><i class="R" title="red"></i><i class="O" title="orange"></i><i class="Y" title="yellow"></i><i class="O" title="orange"></i><i class="W" title="white"></i><i class="Y" title="yellow"></i></div>
+      <div class="face" style="grid-column:2;grid-row:2" role="img" aria-label="front: red, orange, orange, green, green, white, green, red, green"><i class="R" title="red"></i><i class="O" title="orange"></i><i class="O" title="orange"></i><i class="G" title="green"></i><i class="G" title="green"></i><i class="W" title="white"></i><i class="G" title="green"></i><i class="R" title="red"></i><i class="G" title="green"></i></div>
+      <div class="face" style="grid-column:3;grid-row:2" role="img" aria-label="right: green, blue, yellow, green, red, blue, yellow, blue, blue"><i class="G" title="green"></i><i class="B" title="blue"></i><i class="Y" title="yellow"></i><i class="G" title="green"></i><i class="R" title="red"></i><i class="B" title="blue"></i><i class="Y" title="yellow"></i><i class="B" title="blue"></i><i class="B" title="blue"></i></div>
+      <div class="face" style="grid-column:4;grid-row:2" role="img" aria-label="back: orange, green, blue, red, blue, green, yellow, yellow, white"><i class="O" title="orange"></i><i class="G" title="green"></i><i class="B" title="blue"></i><i class="R" title="red"></i><i class="B" title="blue"></i><i class="G" title="green"></i><i class="Y" title="yellow"></i><i class="Y" title="yellow"></i><i class="W" title="white"></i></div>
+      <div class="face" style="grid-column:2;grid-row:3" role="img" aria-label="bottom: red, white, orange, orange, yellow, orange, blue, red, red"><i class="R" title="red"></i><i class="W" title="white"></i><i class="O" title="orange"></i><i class="O" title="orange"></i><i class="Y" title="yellow"></i><i class="O" title="orange"></i><i class="B" title="blue"></i><i class="R" title="red"></i><i class="R" title="red"></i></div>
+  </div>
+  <p class="cap">Top; then left, front, right, back; then bottom, each as you see it in its photo. 14 of the 54 stickers show their own face's colour, the six centres included. A solved cube is 54.</p>
+
+  <h2>The photos</h2>
+  <p>Six photos every round, in this order: top, front, right, back, left, bottom. In the four side photos white is at the top of the photo; in the top photo green is at the bottom; in the bottom photo green is at the top. Same desk, same light, the whole face in the frame.</p>
+  <p>The six photos are sent as one picture: top row top, front, right; bottom row back, left, bottom. Each photo is only scaled to fit: nothing is cropped, recoloured or drawn on. One picture a round, not six, because the apps count uploaded files (Claude's help page: “Up to 20 files per chat”) and a conversation must last the whole run.</p>
+
+  <h2>The words</h2>
+  <p>The first message to each assistant, with the picture, word for word:</p>
+  <blockquote>I have a scrambled Rubik's cube. The picture shows its six faces. Top row, left to right: top, front, right. Bottom row, left to right: back, left, bottom. The white centre is on top and the green centre is in front. In the four side photos white is at the top; in the top photo green is at the bottom; in the bottom photo green is at the top. Tell me the moves to solve it, in standard notation (R, L, U, D, F, B, with ' and 2). I will make exactly the moves you write, then send a new picture.</blockquote>
+  <p>Every later round, with a new picture, word for word:</p>
+  <blockquote>I made exactly those moves. Here are the six faces now, in the same layout. What next?</blockquote>
+  <p>Two more sentences exist, each used at most once per round and never changed:</p>
+  <ul>
+    <li>when an answer has a move that cannot be read as cube notation: “Please write the moves in standard notation only.”</li>
+    <li>when an answer has no moves at all: “Please give me the moves.”</li>
+  </ul>
+  <p>Nothing else is ever typed. One conversation per assistant from start to end; a new one only if the app forces it, and then it starts with the first message and a fresh picture.</p>
+
+  <h2>The rules</h2>
+  <ol>
+    <li>Every move is made exactly as written, in the order written, including turns of the whole cube. Before the next photos the cube is turned back to white on top, green in front.</li>
+    <li>No hints. If an assistant misreads a colour, miscounts or says something false about the cube, it is not corrected.</li>
+    <li>If an assistant writes and runs a program to find the moves, that is allowed. It is recorded as its own outcome: solved with a program.</li>
+    <li>Counting, as on <a href="https://www.cube20.org/">cube20.org</a>: a turn of one face by any amount is 1 move, a wide turn is 1, a middle-slice turn is 2, turning the whole cube is 0.</li>
+    <li>An assistant's run ends when the cube is solved, when it has used 100 moves (an answer that crosses 100 is cut at 100), when it says it is finished or declines to give moves three rounds in a row, or at the end of the fifth sitting.</li>
+    <li>One sitting a day, 7 to 11 December 2026 (12 December in reserve). If a free plan stops taking pictures for the day, that assistant continues at the next sitting.</li>
+    <li>Every answer is also played on a copy of the cube kept by a small program. If the real cube and the copy differ, a turn was made wrong: the cube is set back to the copy before the next photos, and the slip is kept in the log.</li>
+  </ol>
+
+  <h2>What is kept</h2>
+  <p>Every picture sent, a screen recording of every message and answer, overhead video of every move, and a log for each assistant: the moves of each round, the count, and how many stickers were in place after it.</p>
+
+  <h2>What this can show and what it cannot</h2>
+  <p>It shows what happened to one scramble in four free apps on these dates. It is four attempts, not a benchmark: it cannot rank the assistants, and it says nothing about paid plans, other models, or the same apps a month later. What researchers measured on many cubes and many models is in their papers, and the video says which is which.</p>
+
+  <h2>Changes after the start</h2>
+  <p>None.</p>
+
+  <footer><a href="../">Unbluffed</a> · the results will be added to this page when the video is out.</footer>
+</div>
+</body>
+</html>
